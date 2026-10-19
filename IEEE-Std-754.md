@@ -25,14 +25,14 @@ Below it is shown a table where the value of the different parameters for the va
 | Parameter | binary16 | binary32 | binary64 | binary128 | binary{k} (k ≥ 128) |
 |---|---|---|---|---|---|
 | k, storage width in bits | 16 | 32 | 64 | 128 | multiple of 32 |
-| p, precision in bits | 11 | 24 | 53 | 113 | k – round(4 × log₂(k)) + 13 |
-| emax, maximum exponent e | 15 | 127 | 1023 | 16383 | 2^(k – p – 1) – 1 |
+| p, precision in bits | 11 | 24 | 53 | 113 | $k - round(4 × log_2(k)) + 13$ |
+| emax, maximum exponent e | 15 | 127 | 1023 | 16383 | $2^{(k – p – 1)} – 1$ |
 | **Encoding parameters** | | | | | |
 | bias, E − e | 15 | 127 | 1023 | 16383 | emax |
 | sign bit | 1 | 1 | 1 | 1 | 1 |
-| w, exponent field width in bits | 5 | 8 | 11 | 15 | round(4 × log₂(k)) – 13 |
-| t, trailing significand field width in bits | 10 | 23 | 52 | 112 | k – w – 1 |
-| k, storage width in bits | 16 | 32 | 64 | 128 | 1 + w + t |
+| w, exponent field width in bits | 5 | 8 | 11 | 15 | $round(4 × log_2(k)) – 13$ |
+| t, trailing significand field width in bits | 10 | 23 | 52 | 112 | $k – w – 1$ |
+| k, storage width in bits | 16 | 32 | 64 | 128 | $1 + w + t$ |
 
 Depending fo the *E* and *T* fields, data can be classified as follows:
 
